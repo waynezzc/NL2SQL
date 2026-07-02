@@ -1,0 +1,86 @@
+[
+  {
+    "table": "payment",
+    "type": "fact",
+    "domain": "收入/收款",
+    "description": "付款事实表，适合回答收入、付款笔数、客单价、门店销售额、员工收款等问题。默认时间字段 payment_date。",
+    "primary_key": "payment_id"
+  },
+  {
+    "table": "rental",
+    "type": "fact",
+    "domain": "租赁",
+    "description": "租赁事实表，适合回答租赁次数、归还情况、租赁时长、未归还订单等问题。默认时间字段 rental_date。",
+    "primary_key": "rental_id"
+  },
+  {
+    "table": "inventory",
+    "type": "bridge/dimension",
+    "domain": "库存",
+    "description": "库存表，连接影片和门店。适合回答门店库存、影片库存、库存影片分布。",
+    "primary_key": "inventory_id"
+  },
+  {
+    "table": "film",
+    "type": "dimension",
+    "domain": "影片",
+    "description": "影片维表，包含标题、分级、租赁价格、时长、赔偿成本、特殊特征。",
+    "primary_key": "film_id"
+  },
+  {
+    "table": "category",
+    "type": "dimension",
+    "domain": "影片分类",
+    "description": "影片分类维表，如 Action、Comedy。与 film 通过 film_category 关联。",
+    "primary_key": "category_id"
+  },
+  {
+    "table": "actor",
+    "type": "dimension",
+    "domain": "演员",
+    "description": "演员维表，与 film 通过 film_actor 关联。",
+    "primary_key": "actor_id"
+  },
+  {
+    "table": "customer",
+    "type": "dimension",
+    "domain": "客户",
+    "description": "客户维表，包含客户注册门店、活跃状态、创建时间、邮箱等。",
+    "primary_key": "customer_id"
+  },
+  {
+    "table": "staff",
+    "type": "dimension",
+    "domain": "员工",
+    "description": "员工维表，员工处理租赁与收款。",
+    "primary_key": "staff_id"
+  },
+  {
+    "table": "store",
+    "type": "dimension",
+    "domain": "门店",
+    "description": "门店维表，门店通过地址关联城市和国家。",
+    "primary_key": "store_id"
+  },
+  {
+    "table": "address",
+    "type": "dimension",
+    "domain": "地理位置/地址",
+    "description": "地址表，被 customer、staff、store 复用。含 phone 敏感字段。",
+    "primary_key": "address_id"
+  },
+  {
+    "table": "city",
+    "type": "dimension",
+    "domain": "地理位置",
+    "description": "城市维表。",
+    "primary_key": "city_id"
+  },
+  {
+    "table": "country",
+    "type": "dimension",
+    "domain": "地理位置",
+    "description": "国家维表。",
+    "primary_key": "country_id"
+  }
+]

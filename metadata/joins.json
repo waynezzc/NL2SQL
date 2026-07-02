@@ -1,0 +1,202 @@
+[
+  {
+    "name": "payment_to_customer",
+    "left_table": "payment",
+    "left_key": "customer_id",
+    "right_table": "customer",
+    "right_key": "customer_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "付款记录关联客户"
+  },
+  {
+    "name": "payment_to_staff",
+    "left_table": "payment",
+    "left_key": "staff_id",
+    "right_table": "staff",
+    "right_key": "staff_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "付款记录关联收款员工"
+  },
+  {
+    "name": "payment_to_rental",
+    "left_table": "payment",
+    "left_key": "rental_id",
+    "right_table": "rental",
+    "right_key": "rental_id",
+    "join_type": "LEFT JOIN",
+    "relationship": "many_to_one",
+    "description": "付款记录关联租赁记录；payment.rental_id 可能为空，建议 LEFT JOIN"
+  },
+  {
+    "name": "rental_to_customer",
+    "left_table": "rental",
+    "left_key": "customer_id",
+    "right_table": "customer",
+    "right_key": "customer_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "租赁记录关联客户"
+  },
+  {
+    "name": "rental_to_staff",
+    "left_table": "rental",
+    "left_key": "staff_id",
+    "right_table": "staff",
+    "right_key": "staff_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "租赁记录关联处理员工"
+  },
+  {
+    "name": "rental_to_inventory",
+    "left_table": "rental",
+    "left_key": "inventory_id",
+    "right_table": "inventory",
+    "right_key": "inventory_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "租赁记录关联实体库存"
+  },
+  {
+    "name": "inventory_to_film",
+    "left_table": "inventory",
+    "left_key": "film_id",
+    "right_table": "film",
+    "right_key": "film_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "库存关联影片"
+  },
+  {
+    "name": "inventory_to_store",
+    "left_table": "inventory",
+    "left_key": "store_id",
+    "right_table": "store",
+    "right_key": "store_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "库存关联所在门店"
+  },
+  {
+    "name": "film_to_language",
+    "left_table": "film",
+    "left_key": "language_id",
+    "right_table": "language",
+    "right_key": "language_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "影片关联语言"
+  },
+  {
+    "name": "film_to_film_category",
+    "left_table": "film",
+    "left_key": "film_id",
+    "right_table": "film_category",
+    "right_key": "film_id",
+    "join_type": "INNER JOIN",
+    "relationship": "one_to_many",
+    "description": "影片关联影片分类桥表"
+  },
+  {
+    "name": "film_category_to_category",
+    "left_table": "film_category",
+    "left_key": "category_id",
+    "right_table": "category",
+    "right_key": "category_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "影片分类桥表关联分类维表"
+  },
+  {
+    "name": "film_to_film_actor",
+    "left_table": "film",
+    "left_key": "film_id",
+    "right_table": "film_actor",
+    "right_key": "film_id",
+    "join_type": "INNER JOIN",
+    "relationship": "one_to_many",
+    "description": "影片关联演员桥表"
+  },
+  {
+    "name": "film_actor_to_actor",
+    "left_table": "film_actor",
+    "left_key": "actor_id",
+    "right_table": "actor",
+    "right_key": "actor_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "影片演员桥表关联演员维表"
+  },
+  {
+    "name": "customer_to_address",
+    "left_table": "customer",
+    "left_key": "address_id",
+    "right_table": "address",
+    "right_key": "address_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "客户关联地址"
+  },
+  {
+    "name": "staff_to_address",
+    "left_table": "staff",
+    "left_key": "address_id",
+    "right_table": "address",
+    "right_key": "address_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "员工关联地址"
+  },
+  {
+    "name": "store_to_address",
+    "left_table": "store",
+    "left_key": "address_id",
+    "right_table": "address",
+    "right_key": "address_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "门店关联地址"
+  },
+  {
+    "name": "address_to_city",
+    "left_table": "address",
+    "left_key": "city_id",
+    "right_table": "city",
+    "right_key": "city_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "地址关联城市"
+  },
+  {
+    "name": "city_to_country",
+    "left_table": "city",
+    "left_key": "country_id",
+    "right_table": "country",
+    "right_key": "country_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "城市关联国家"
+  },
+  {
+    "name": "customer_to_store",
+    "left_table": "customer",
+    "left_key": "store_id",
+    "right_table": "store",
+    "right_key": "store_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "客户关联注册门店"
+  },
+  {
+    "name": "staff_to_store",
+    "left_table": "staff",
+    "left_key": "store_id",
+    "right_table": "store",
+    "right_key": "store_id",
+    "join_type": "INNER JOIN",
+    "relationship": "many_to_one",
+    "description": "员工关联所属门店"
+  }
+]

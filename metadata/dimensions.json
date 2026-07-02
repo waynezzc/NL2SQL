@@ -1,0 +1,308 @@
+[
+  {
+    "name": "付款日期",
+    "aliases": [
+      "支付日期",
+      "收款日期",
+      "payment date"
+    ],
+    "table": "payment",
+    "column": "payment_date",
+    "expression": "DATE(payment.payment_date)",
+    "description": "付款发生日期",
+    "value_type": "date",
+    "cardinality": "high"
+  },
+  {
+    "name": "付款月份",
+    "aliases": [
+      "支付月份",
+      "收款月份",
+      "payment month"
+    ],
+    "table": "payment",
+    "column": "payment_date",
+    "expression": "DATE_FORMAT(payment.payment_date, '%Y-%m')",
+    "description": "付款发生月份",
+    "value_type": "date_month",
+    "cardinality": "medium"
+  },
+  {
+    "name": "租赁日期",
+    "aliases": [
+      "出租日期",
+      "rental date"
+    ],
+    "table": "rental",
+    "column": "rental_date",
+    "expression": "DATE(rental.rental_date)",
+    "description": "租赁发生日期",
+    "value_type": "date",
+    "cardinality": "high"
+  },
+  {
+    "name": "租赁月份",
+    "aliases": [
+      "出租月份",
+      "rental month"
+    ],
+    "table": "rental",
+    "column": "rental_date",
+    "expression": "DATE_FORMAT(rental.rental_date, '%Y-%m')",
+    "description": "租赁发生月份",
+    "value_type": "date_month",
+    "cardinality": "medium"
+  },
+  {
+    "name": "注册日期",
+    "aliases": [
+      "客户创建日期",
+      "create date"
+    ],
+    "table": "customer",
+    "column": "create_date",
+    "expression": "DATE(customer.create_date)",
+    "description": "客户注册日期",
+    "value_type": "date",
+    "cardinality": "medium"
+  },
+  {
+    "name": "注册月份",
+    "aliases": [
+      "客户创建月份",
+      "create month"
+    ],
+    "table": "customer",
+    "column": "create_date",
+    "expression": "DATE_FORMAT(customer.create_date, '%Y-%m')",
+    "description": "客户注册月份",
+    "value_type": "date_month",
+    "cardinality": "medium"
+  },
+  {
+    "name": "门店",
+    "aliases": [
+      "店铺",
+      "门店ID",
+      "store",
+      "store id"
+    ],
+    "table": "store",
+    "column": "store_id",
+    "expression": "store.store_id",
+    "description": "门店ID。收入场景通常通过 staff.store_id 或 inventory.store_id 关联到门店。",
+    "value_type": "dimension_id",
+    "cardinality": "low"
+  },
+  {
+    "name": "注册门店",
+    "aliases": [
+      "客户门店",
+      "客户所属门店"
+    ],
+    "table": "customer",
+    "column": "store_id",
+    "expression": "customer.store_id",
+    "description": "客户注册时所属门店。",
+    "value_type": "dimension_id",
+    "cardinality": "low"
+  },
+  {
+    "name": "员工",
+    "aliases": [
+      "店员",
+      "收款员工",
+      "staff"
+    ],
+    "table": "staff",
+    "column": "staff_id",
+    "expression": "staff.staff_id",
+    "description": "处理租赁或收款的员工。",
+    "value_type": "dimension_id",
+    "cardinality": "low"
+  },
+  {
+    "name": "客户",
+    "aliases": [
+      "会员",
+      "用户",
+      "customer"
+    ],
+    "table": "customer",
+    "column": "customer_id",
+    "expression": "customer.customer_id",
+    "description": "客户ID。涉及客户姓名时只建议用于聚合或 TopN，不建议大批量明细展示。",
+    "value_type": "dimension_id",
+    "cardinality": "high"
+  },
+  {
+    "name": "客户活跃状态",
+    "aliases": [
+      "活跃状态",
+      "是否活跃",
+      "active"
+    ],
+    "table": "customer",
+    "column": "active",
+    "expression": "customer.active",
+    "description": "客户是否活跃，1为活跃，0为非活跃。",
+    "value_type": "enum",
+    "cardinality": "low"
+  },
+  {
+    "name": "客户城市",
+    "aliases": [
+      "城市",
+      "用户城市",
+      "会员城市",
+      "customer city"
+    ],
+    "table": "city",
+    "column": "city",
+    "expression": "city.city",
+    "description": "客户地址所在城市。需要 customer -> address -> city。",
+    "value_type": "lookup",
+    "cardinality": "medium"
+  },
+  {
+    "name": "客户国家",
+    "aliases": [
+      "国家",
+      "用户国家",
+      "会员国家",
+      "customer country"
+    ],
+    "table": "country",
+    "column": "country",
+    "expression": "country.country",
+    "description": "客户地址所在国家。需要 customer -> address -> city -> country。",
+    "value_type": "lookup",
+    "cardinality": "medium"
+  },
+  {
+    "name": "门店城市",
+    "aliases": [
+      "店铺城市",
+      "store city"
+    ],
+    "table": "city",
+    "column": "city",
+    "expression": "city.city",
+    "description": "门店地址所在城市。需要 store -> address -> city。",
+    "value_type": "lookup",
+    "cardinality": "low"
+  },
+  {
+    "name": "门店国家",
+    "aliases": [
+      "店铺国家",
+      "store country"
+    ],
+    "table": "country",
+    "column": "country",
+    "expression": "country.country",
+    "description": "门店地址所在国家。需要 store -> address -> city -> country。",
+    "value_type": "lookup",
+    "cardinality": "low"
+  },
+  {
+    "name": "影片",
+    "aliases": [
+      "电影",
+      "片名",
+      "影片名称",
+      "film",
+      "movie"
+    ],
+    "table": "film",
+    "column": "title",
+    "expression": "film.title",
+    "description": "影片标题。",
+    "value_type": "lookup",
+    "cardinality": "high"
+  },
+  {
+    "name": "影片分类",
+    "aliases": [
+      "分类",
+      "类型",
+      "电影类型",
+      "品类",
+      "category",
+      "genre"
+    ],
+    "table": "category",
+    "column": "name",
+    "expression": "category.name",
+    "description": "影片分类名称。需要 film -> film_category -> category。",
+    "value_type": "lookup",
+    "cardinality": "low"
+  },
+  {
+    "name": "影片分级",
+    "aliases": [
+      "电影分级",
+      "评级",
+      "rating"
+    ],
+    "table": "film",
+    "column": "rating",
+    "expression": "film.rating",
+    "description": "影片内容分级。",
+    "value_type": "enum",
+    "cardinality": "low"
+  },
+  {
+    "name": "影片语言",
+    "aliases": [
+      "语言",
+      "language"
+    ],
+    "table": "language",
+    "column": "name",
+    "expression": "language.name",
+    "description": "影片语言。",
+    "value_type": "lookup",
+    "cardinality": "low"
+  },
+  {
+    "name": "发行年份",
+    "aliases": [
+      "年份",
+      "上映年份",
+      "release year"
+    ],
+    "table": "film",
+    "column": "release_year",
+    "expression": "film.release_year",
+    "description": "影片发行年份。",
+    "value_type": "number",
+    "cardinality": "low"
+  },
+  {
+    "name": "特殊特征",
+    "aliases": [
+      "特别内容",
+      "special features"
+    ],
+    "table": "film",
+    "column": "special_features",
+    "expression": "film.special_features",
+    "description": "影片特殊内容标签，字段类型是 SET，查询时建议用 FIND_IN_SET。",
+    "value_type": "set_enum",
+    "cardinality": "low"
+  },
+  {
+    "name": "演员",
+    "aliases": [
+      "主演",
+      "actor"
+    ],
+    "table": "actor",
+    "column": "actor_id",
+    "expression": "CONCAT(actor.first_name, ' ', actor.last_name)",
+    "description": "演员姓名。需要 film -> film_actor -> actor。",
+    "value_type": "lookup",
+    "cardinality": "high"
+  }
+]

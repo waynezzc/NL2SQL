@@ -1,0 +1,12 @@
+python-dotenv
+pydantic
+openai
+pymysql
+sqlglot
+rapidfuzz
+tabulate
+fastapi
+uvicorn
+streamlit
+pandas
+requests

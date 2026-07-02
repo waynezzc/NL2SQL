@@ -1,0 +1,106 @@
+{
+  "default_role": "demo_analyst",
+  "roles": [
+    {
+      "role": "demo_analyst",
+      "description": "Sakila NL2SQL Demo 默认分析师角色。允许做聚合分析和有限明细查询。",
+      "allowed_tables": [
+        "actor",
+        "address",
+        "category",
+        "city",
+        "country",
+        "customer",
+        "film",
+        "film_actor",
+        "film_category",
+        "inventory",
+        "language",
+        "payment",
+        "rental",
+        "staff",
+        "store"
+      ],
+      "denied_tables": [
+        "film_text"
+      ],
+      "denied_columns": [
+        "address.phone",
+        "staff.password",
+        "staff.picture"
+      ],
+      "masked_columns": [
+        "customer.email",
+        "staff.email"
+      ],
+      "allowed_metrics": [
+        "总收入",
+        "付款笔数",
+        "付费客户数",
+        "客单价",
+        "平均单笔付款金额",
+        "租赁次数",
+        "归还次数",
+        "未归还租赁数",
+        "平均租赁时长",
+        "新增客户数",
+        "活跃客户数",
+        "影片数",
+        "库存量",
+        "平均影片时长"
+      ],
+      "max_rows": 1000,
+      "max_detail_rows": 200,
+      "max_query_seconds": 10,
+      "allow_export": false,
+      "allow_select_star": false,
+      "row_filters": []
+    },
+    {
+      "role": "safe_metric_only",
+      "description": "只允许聚合指标，不允许客户、地址、员工明细。适合演示权限拦截。",
+      "allowed_tables": [
+        "category",
+        "city",
+        "country",
+        "film",
+        "film_category",
+        "inventory",
+        "language",
+        "payment",
+        "rental",
+        "staff",
+        "store"
+      ],
+      "denied_tables": [
+        "customer",
+        "address",
+        "actor",
+        "film_actor",
+        "film_text"
+      ],
+      "denied_columns": [
+        "customer.email",
+        "address.phone",
+        "staff.email",
+        "staff.password",
+        "staff.picture"
+      ],
+      "masked_columns": [],
+      "allowed_metrics": [
+        "总收入",
+        "付款笔数",
+        "客单价",
+        "租赁次数",
+        "影片数",
+        "库存量"
+      ],
+      "max_rows": 500,
+      "max_detail_rows": 0,
+      "max_query_seconds": 5,
+      "allow_export": false,
+      "allow_select_star": false,
+      "row_filters": []
+    }
+  ]
+}

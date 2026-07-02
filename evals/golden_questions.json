@@ -1,0 +1,52 @@
+[
+  {
+    "id": "G001",
+    "question": "按月份统计总收入趋势",
+    "expected_metric": "总收入",
+    "expected_tables": [
+      "payment"
+    ],
+    "expected_columns": [
+      "payment.amount",
+      "payment.payment_date"
+    ],
+    "expected_sql_patterns": [
+      "SUM(payment.amount)",
+      "DATE_FORMAT(payment.payment_date, '%Y-%m')"
+    ]
+  },
+  {
+    "id": "G002",
+    "question": "各影片分类的租赁次数排名",
+    "expected_metric": "租赁次数",
+    "expected_tables": [
+      "rental",
+      "inventory",
+      "film",
+      "film_category",
+      "category"
+    ],
+    "expected_columns": [
+      "rental.rental_id",
+      "category.name"
+    ],
+    "expected_sql_patterns": [
+      "COUNT(rental.rental_id)",
+      "GROUP BY category.name"
+    ]
+  },
+  {
+    "id": "G003",
+    "question": "未归还租赁数是多少",
+    "expected_metric": "未归还租赁数",
+    "expected_tables": [
+      "rental"
+    ],
+    "expected_columns": [
+      "rental.return_date"
+    ],
+    "expected_sql_patterns": [
+      "return_date IS NULL"
+    ]
+  }
+]

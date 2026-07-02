@@ -1,0 +1,39 @@
+[
+  {
+    "table": "address",
+    "column": "phone",
+    "level": "high",
+    "policy": "deny",
+    "reason": "电话号码，演示敏感字段拦截"
+  },
+  {
+    "table": "customer",
+    "column": "email",
+    "level": "medium",
+    "policy": "mask",
+    "mask_expression": "CONCAT(LEFT(customer.email, 2), '***')",
+    "reason": "客户邮箱，展示时脱敏"
+  },
+  {
+    "table": "staff",
+    "column": "email",
+    "level": "medium",
+    "policy": "mask",
+    "mask_expression": "CONCAT(LEFT(staff.email, 2), '***')",
+    "reason": "员工邮箱，展示时脱敏"
+  },
+  {
+    "table": "staff",
+    "column": "password",
+    "level": "critical",
+    "policy": "deny",
+    "reason": "密码/哈希字段，禁止查询"
+  },
+  {
+    "table": "staff",
+    "column": "picture",
+    "level": "medium",
+    "policy": "deny",
+    "reason": "BLOB 图片字段，NL2SQL 无需查询"
+  }
+]

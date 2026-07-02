@@ -1,0 +1,13 @@
+{
+  "dialect": "mysql",
+  "identifier_quote": "`",
+  "date_functions": {
+    "date": "DATE(expr)",
+    "month": "DATE_FORMAT(expr, '%Y-%m')",
+    "day_diff": "TIMESTAMPDIFF(DAY, start_time, end_time)",
+    "hour_diff": "TIMESTAMPDIFF(HOUR, start_time, end_time)"
+  },
+  "limit_syntax": "LIMIT n",
+  "string_concat": "CONCAT(a, b)",
+  "set_contains": "FIND_IN_SET(value, set_column)"
+}

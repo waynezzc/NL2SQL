@@ -1,0 +1,349 @@
+[
+  {
+    "name": "总收入",
+    "aliases": [
+      "收入",
+      "营收",
+      "销售额",
+      "收款金额",
+      "revenue",
+      "sales"
+    ],
+    "description": "按付款表 payment 统计付款金额总和。Sakila 没有退款字段，收入口径直接使用 SUM(payment.amount)。",
+    "metric_type": "sum",
+    "source_table": "payment",
+    "formula": "SUM(payment.amount)",
+    "filters": [],
+    "time_field": "payment.payment_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "付款日期",
+      "付款月份",
+      "门店",
+      "员工",
+      "客户",
+      "客户城市",
+      "客户国家",
+      "影片分类",
+      "影片分级",
+      "影片语言",
+      "影片"
+    ]
+  },
+  {
+    "name": "付款笔数",
+    "aliases": [
+      "支付笔数",
+      "收款笔数",
+      "交易笔数",
+      "payment count",
+      "transactions"
+    ],
+    "description": "付款记录数，一行 payment 代表一笔付款。",
+    "metric_type": "count",
+    "source_table": "payment",
+    "formula": "COUNT(payment.payment_id)",
+    "filters": [],
+    "time_field": "payment.payment_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "付款日期",
+      "付款月份",
+      "门店",
+      "员工",
+      "客户",
+      "客户城市",
+      "客户国家"
+    ]
+  },
+  {
+    "name": "付费客户数",
+    "aliases": [
+      "消费客户数",
+      "付款客户数",
+      "下单客户数",
+      "paying customers"
+    ],
+    "description": "有付款记录的去重客户数。",
+    "metric_type": "count_distinct",
+    "source_table": "payment",
+    "formula": "COUNT(DISTINCT payment.customer_id)",
+    "filters": [],
+    "time_field": "payment.payment_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "付款日期",
+      "付款月份",
+      "门店",
+      "客户城市",
+      "客户国家"
+    ]
+  },
+  {
+    "name": "客单价",
+    "aliases": [
+      "平均客单价",
+      "人均消费",
+      "ARPPU",
+      "average revenue per paying customer"
+    ],
+    "description": "总收入 / 付费客户数。",
+    "metric_type": "ratio",
+    "source_table": "payment",
+    "formula": "SUM(payment.amount) / NULLIF(COUNT(DISTINCT payment.customer_id), 0)",
+    "filters": [],
+    "time_field": "payment.payment_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "付款日期",
+      "付款月份",
+      "门店",
+      "客户城市",
+      "客户国家"
+    ]
+  },
+  {
+    "name": "平均单笔付款金额",
+    "aliases": [
+      "平均付款金额",
+      "笔单价",
+      "average payment amount"
+    ],
+    "description": "总收入 / 付款笔数。",
+    "metric_type": "avg",
+    "source_table": "payment",
+    "formula": "AVG(payment.amount)",
+    "filters": [],
+    "time_field": "payment.payment_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "付款日期",
+      "付款月份",
+      "门店",
+      "员工",
+      "客户城市",
+      "客户国家"
+    ]
+  },
+  {
+    "name": "租赁次数",
+    "aliases": [
+      "租出次数",
+      "订单数",
+      "租赁订单数",
+      "rental count",
+      "rentals"
+    ],
+    "description": "租赁记录数，一行 rental 代表一次租赁。",
+    "metric_type": "count",
+    "source_table": "rental",
+    "formula": "COUNT(rental.rental_id)",
+    "filters": [],
+    "time_field": "rental.rental_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "租赁日期",
+      "租赁月份",
+      "门店",
+      "员工",
+      "客户",
+      "客户城市",
+      "客户国家",
+      "影片分类",
+      "影片分级",
+      "影片语言",
+      "影片"
+    ]
+  },
+  {
+    "name": "归还次数",
+    "aliases": [
+      "已归还订单数",
+      "还片次数",
+      "returned rentals"
+    ],
+    "description": "return_date 不为空的租赁记录数。",
+    "metric_type": "count",
+    "source_table": "rental",
+    "formula": "COUNT(CASE WHEN rental.return_date IS NOT NULL THEN rental.rental_id END)",
+    "filters": [],
+    "time_field": "rental.rental_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "租赁日期",
+      "租赁月份",
+      "门店",
+      "员工",
+      "客户城市",
+      "客户国家",
+      "影片分类",
+      "影片分级"
+    ]
+  },
+  {
+    "name": "未归还租赁数",
+    "aliases": [
+      "未归还订单数",
+      "逾期未还数",
+      "未还数量",
+      "outstanding rentals"
+    ],
+    "description": "return_date 为空的租赁记录数。注意 Sakila 是历史数据，未归还不等于真实当前逾期。",
+    "metric_type": "count",
+    "source_table": "rental",
+    "formula": "SUM(CASE WHEN rental.return_date IS NULL THEN 1 ELSE 0 END)",
+    "filters": [],
+    "time_field": "rental.rental_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "租赁日期",
+      "租赁月份",
+      "门店",
+      "员工",
+      "客户城市",
+      "客户国家",
+      "影片分类",
+      "影片分级"
+    ]
+  },
+  {
+    "name": "平均租赁时长",
+    "aliases": [
+      "平均归还周期",
+      "平均租期",
+      "average rental duration"
+    ],
+    "description": "已归还租赁从 rental_date 到 return_date 的平均天数。",
+    "metric_type": "avg",
+    "source_table": "rental",
+    "formula": "AVG(TIMESTAMPDIFF(HOUR, rental.rental_date, rental.return_date)) / 24",
+    "filters": [
+      "rental.return_date IS NOT NULL"
+    ],
+    "time_field": "rental.rental_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "租赁日期",
+      "租赁月份",
+      "门店",
+      "客户城市",
+      "客户国家",
+      "影片分类",
+      "影片分级"
+    ]
+  },
+  {
+    "name": "新增客户数",
+    "aliases": [
+      "新客户数",
+      "注册客户数",
+      "新增会员",
+      "new customers"
+    ],
+    "description": "按 customer.create_date 统计新增客户数量。",
+    "metric_type": "count",
+    "source_table": "customer",
+    "formula": "COUNT(customer.customer_id)",
+    "filters": [],
+    "time_field": "customer.create_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "注册日期",
+      "注册月份",
+      "注册门店",
+      "客户城市",
+      "客户国家",
+      "客户活跃状态"
+    ]
+  },
+  {
+    "name": "活跃客户数",
+    "aliases": [
+      "有效客户数",
+      "active customers"
+    ],
+    "description": "customer.active = 1 的客户数量。",
+    "metric_type": "count",
+    "source_table": "customer",
+    "formula": "COUNT(customer.customer_id)",
+    "filters": [
+      "customer.active = 1"
+    ],
+    "time_field": "customer.create_date",
+    "default_grain": "month",
+    "available_dimensions": [
+      "注册门店",
+      "客户城市",
+      "客户国家"
+    ]
+  },
+  {
+    "name": "影片数",
+    "aliases": [
+      "电影数",
+      "片子数量",
+      "film count",
+      "movies"
+    ],
+    "description": "影片表中的影片数量。",
+    "metric_type": "count",
+    "source_table": "film",
+    "formula": "COUNT(film.film_id)",
+    "filters": [],
+    "time_field": null,
+    "default_grain": null,
+    "available_dimensions": [
+      "影片分类",
+      "影片分级",
+      "影片语言",
+      "发行年份",
+      "特殊特征"
+    ]
+  },
+  {
+    "name": "库存量",
+    "aliases": [
+      "库存数量",
+      "DVD数量",
+      "可租影片库存",
+      "inventory count"
+    ],
+    "description": "库存表中的实体 DVD 数量。",
+    "metric_type": "count",
+    "source_table": "inventory",
+    "formula": "COUNT(inventory.inventory_id)",
+    "filters": [],
+    "time_field": null,
+    "default_grain": null,
+    "available_dimensions": [
+      "门店",
+      "影片",
+      "影片分类",
+      "影片分级",
+      "影片语言"
+    ]
+  },
+  {
+    "name": "平均影片时长",
+    "aliases": [
+      "平均电影时长",
+      "平均片长",
+      "average film length"
+    ],
+    "description": "film.length 的平均值，单位分钟。",
+    "metric_type": "avg",
+    "source_table": "film",
+    "formula": "AVG(film.length)",
+    "filters": [
+      "film.length IS NOT NULL"
+    ],
+    "time_field": null,
+    "default_grain": null,
+    "available_dimensions": [
+      "影片分类",
+      "影片分级",
+      "影片语言",
+      "发行年份"
+    ]
+  }
+]

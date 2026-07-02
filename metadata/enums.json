@@ -1,0 +1,165 @@
+[
+  {
+    "table": "film",
+    "column": "rating",
+    "description": "影片分级",
+    "values": [
+      {
+        "db_value": "G",
+        "aliases": [
+          "G级",
+          "全年龄",
+          "大众级",
+          "General Audiences"
+        ]
+      },
+      {
+        "db_value": "PG",
+        "aliases": [
+          "PG级",
+          "家长指导",
+          "Parental Guidance"
+        ]
+      },
+      {
+        "db_value": "PG-13",
+        "aliases": [
+          "PG13",
+          "PG-13级",
+          "13岁以上",
+          "青少年"
+        ]
+      },
+      {
+        "db_value": "R",
+        "aliases": [
+          "R级",
+          "限制级",
+          "Restricted"
+        ]
+      },
+      {
+        "db_value": "NC-17",
+        "aliases": [
+          "NC17",
+          "NC-17级",
+          "成人电影分级"
+        ]
+      }
+    ]
+  },
+  {
+    "table": "film",
+    "column": "special_features",
+    "description": "影片特殊内容，SET 字段，查询时使用 FIND_IN_SET(db_value, film.special_features)",
+    "values": [
+      {
+        "db_value": "Trailers",
+        "aliases": [
+          "预告片",
+          "trailer",
+          "预告"
+        ]
+      },
+      {
+        "db_value": "Commentaries",
+        "aliases": [
+          "评论音轨",
+          "解说",
+          "commentary"
+        ]
+      },
+      {
+        "db_value": "Deleted Scenes",
+        "aliases": [
+          "删减片段",
+          "删除片段",
+          "deleted scene"
+        ]
+      },
+      {
+        "db_value": "Behind the Scenes",
+        "aliases": [
+          "幕后花絮",
+          "幕后",
+          "花絮"
+        ]
+      }
+    ]
+  },
+  {
+    "table": "customer",
+    "column": "active",
+    "description": "客户是否活跃",
+    "values": [
+      {
+        "db_value": 1,
+        "aliases": [
+          "活跃",
+          "有效",
+          "active",
+          "是"
+        ]
+      },
+      {
+        "db_value": 0,
+        "aliases": [
+          "不活跃",
+          "无效",
+          "inactive",
+          "否"
+        ]
+      }
+    ]
+  },
+  {
+    "table": "staff",
+    "column": "active",
+    "description": "员工是否在职/有效",
+    "values": [
+      {
+        "db_value": 1,
+        "aliases": [
+          "在职",
+          "有效",
+          "active",
+          "是"
+        ]
+      },
+      {
+        "db_value": 0,
+        "aliases": [
+          "离职",
+          "无效",
+          "inactive",
+          "否"
+        ]
+      }
+    ]
+  },
+  {
+    "table": "rental",
+    "column": "return_date",
+    "description": "租赁归还状态，派生枚举，不是原始字段枚举",
+    "values": [
+      {
+        "db_value": "return_date IS NOT NULL",
+        "aliases": [
+          "已归还",
+          "已还",
+          "returned"
+        ]
+      },
+      {
+        "db_value": "return_date IS NULL",
+        "aliases": [
+          "未归还",
+          "未还",
+          "未返回",
+          "not returned",
+          "outstanding"
+        ]
+      }
+    ]
+  }
+]
